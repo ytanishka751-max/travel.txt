@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Travel Booking System</title>
+<style>
+body {
+    font-family: Arial;
+    background: #eaf4f4;
+    text-align: center;
+}
+header {
+    background: #123c50;
+    color: white;
+    padding: 25px;
+}
+.container {
+    background: white;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 15px;
+}
+input, select {
+    width: 90%;
+    padding: 12px;
+    margin: 10px;
+}
+button {
+    background: #123c50;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+}
+#result {
+    color: green;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Explore The World</h1>
+<p>Your Journey, Our Responsibility!</p>
+</header>
+
+<div class="container">
+<h2>Travel Booking System</h2>
+
+<form id="bookingForm">
+
+<input type="text" id="name"
+placeholder="Enter Your Name" required>
+
+<select id="destination" required>
+<option value="">Choose Destination</option>
+<option value="5000">Goa - ₹5000</option>
+<option value="8000">Manali - ₹8000</option>
+<option value="10000">Jaipur - ₹10000</option>
+<option value="15000">Kerala - ₹15000</option>
+</select>
+
+<input type="date" id="date" required>
+
+<input type="number" id="people"
+placeholder="Number of Travellers"
+min="1" required>
+
+<button type="submit">Book Now</button>
+</form>
+
+<div id="result"></div>
+</div>
+
+<script>
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+let name = document.getElementById("name").value;
+let destination = document.getElementById("destination");
+let place = destination.options[destination.selectedIndex].text;
+let price = Number(destination.value);
+let people = Number(document.getElementById("people").value);
+
+let total = price * people;
+
+document.getElementById("result").innerHTML =
+"Booking Request Submitted!<br>" +
+"Name: " + name + "<br>" +
+"Destination: " + place + "<br>" +
+"Travellers: " + people + "<br>" +
+"Total Price: ₹" + total;
+
+});
+</script>
+
+</body>
+</html>
